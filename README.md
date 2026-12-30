@@ -4,7 +4,7 @@ An independent, synthetic demonstration of publication and citation analytics en
 
 ## Foundation
 
-Synthetic source events → latest-record reconciliation → DuckDB dimensional models → Gold Parquet exports. Two simulated batches illustrate a revised citation count. This foundation rebuilds from fixtures; it is not yet a persistent incremental ingestion system.
+Synthetic source events → latest-record reconciliation → DuckDB dimensional models → Gold Parquet exports. Two simulated batches illustrate a revised citation count. SQLite persists raw events, accepted batches, latest publication records and quarantined rows. Batch commits are transactional, replay is idempotent, and changed batch content or missing batch sequences are rejected. Gold exports rebuild from committed state; this is a local synthetic demonstration, not a distributed production deployment.
 
 ## Run locally
 
@@ -18,4 +18,4 @@ Outputs: journal dimension, publication fact and journal-year mart. Tests check 
 
 ## Planned extensions
 
-Persistent incremental checkpoints, dbt models and tests, explicit quarantine, cloud architecture and stakeholder reporting. No AWS deployment or live Power BI refresh is claimed.
+dbt models and tests, expanded data contracts, cloud architecture and stakeholder reporting. No AWS deployment or live Power BI refresh is claimed.
