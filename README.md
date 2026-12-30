@@ -12,10 +12,16 @@ Synthetic source events → latest-record reconciliation → DuckDB dimensional 
 python -m pip install -r requirements.txt
 python -m pytest -q
 python pipeline.py
+dbt build --profiles-dir .
+python report.py
 ```
 
 Outputs: journal dimension, publication fact and journal-year mart. Tests check reconciliation, latest-record selection and repeatability. All counts are synthetic. GitHub Actions runs tests and exports artifacts.
 
-## Planned extensions
+## Architecture and governance
 
-dbt models and tests, expanded data contracts, cloud architecture and stakeholder reporting. No AWS deployment or live Power BI refresh is claimed.
+See [architecture](docs/architecture.md) and [data contract](docs/data-contract.md). dbt builds staging, dimensions, facts and journal-year marts with uniqueness, relationship and reconciliation tests. The standalone HTML report is generated at outputs/report.html and included with CI Parquet artifacts.
+
+## Boundaries
+
+This is a local synthetic demonstration. Cloud deployment is a documented design, not a live deployment. The report is HTML, not Power BI. No production data or proprietary code is included.
