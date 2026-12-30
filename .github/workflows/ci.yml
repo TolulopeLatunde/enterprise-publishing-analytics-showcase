@@ -13,7 +13,11 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
       - run: python pipeline.py
+      - run: dbt build --profiles-dir .
+      - run: python report.py
       - uses: actions/upload-artifact@v7
         with:
           name: synthetic-gold
-          path: outputs/
+          path: |
+            outputs/*.parquet
+            outputs/report.html
