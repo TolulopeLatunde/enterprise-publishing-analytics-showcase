@@ -8,4 +8,4 @@ flowchart LR
  D --> E[HTML stakeholder report]
 ```
 
-Local execution is implemented. A proposed cloud adaptation would store immutable batch objects and versioned Parquet releases in S3, use conditional checkpoint writes, scoped GitHub OIDC roles, Glue external tables and Athena, and connect an authorised BI semantic model. This design is not deployed. A cloud implementation needs concurrency controls, schema evolution, recovery tests, monitoring, budget limits and separately verified BI refresh. No AWS identifiers or credentials are required here.
+The diagram shows the pipeline that runs locally. For a future AWS deployment, store immutable batches and versioned Parquet releases in S3 and use conditional writes for the checkpoint. Use scoped GitHub OIDC roles, register the tables in Glue and query them in Athena before connecting an authorised BI model. Deployment still needs concurrency controls, schema evolution, recovery tests, monitoring, budget limits and a separate BI refresh check.
