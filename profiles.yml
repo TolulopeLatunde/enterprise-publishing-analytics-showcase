@@ -1,0 +1,7 @@
+publishing_showcase:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: outputs/analytics.duckdb
+      threads: 1

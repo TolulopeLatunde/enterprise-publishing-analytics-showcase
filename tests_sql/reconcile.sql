@@ -1,0 +1,1 @@
+select 1 where (select count(*) from {{ ref('fct_publications') }}) <> (select sum(publications) from {{ ref('mart_journal_year') }}) or (select sum(citations) from {{ ref('fct_publications') }}) <> (select sum(citations) from {{ ref('mart_journal_year') }})
