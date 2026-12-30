@@ -6,3 +6,4 @@ model-paths: ['models']
 models:
   publishing_showcase:
     +materialized: table
+test-paths: ['tests_sql']
