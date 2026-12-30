@@ -1,10 +1,10 @@
 # Enterprise Publishing Analytics Showcase
 
-An independent, synthetic demonstration of publication and citation analytics engineering. No production code, credentials, infrastructure identifiers or business records are included.
+I built this showcase to explain how I handle revisions in publishing data. It uses synthetic journal records to demonstrate the workflow from ingestion to reporting.
 
 ## Foundation
 
-Synthetic source events → latest-record reconciliation → DuckDB dimensional models → Gold Parquet exports. Two simulated batches illustrate a revised citation count. SQLite persists raw events, accepted batches, latest publication records and quarantined rows. Batch commits are transactional, replay is idempotent, and changed batch content or missing batch sequences are rejected. Gold exports rebuild from committed state; this is a local synthetic demonstration, not a distributed production deployment.
+Two input batches show what happens when a citation count changes. SQLite keeps the raw events, accepted batches, current records and quarantined rows. Each batch commits as a unit. Replaying an accepted batch leaves the result unchanged, and altered or out-of-sequence batches are rejected. DuckDB and dbt use the committed records to build the reporting tables and Parquet exports.
 
 ## Run locally
 
@@ -18,16 +18,16 @@ python report.py
 
 Outputs: journal dimension, publication fact and journal-year mart. Tests check reconciliation, latest-record selection and repeatability. All counts are synthetic. GitHub Actions runs tests and exports artifacts.
 
-## Architecture and governance
+## How the data is modelled
 
-See [architecture](docs/architecture.md) and [data contract](docs/data-contract.md). dbt builds staging, dimensions, facts and journal-year marts with uniqueness, relationship and reconciliation tests. The standalone HTML report is generated at outputs/report.html and included with CI Parquet artifacts.
+See [architecture](docs/architecture.md) and [data contract](docs/data-contract.md). dbt builds staging, dimensions, facts and journal-year marts with uniqueness, relationship and reconciliation tests. The pipeline writes the HTML report to `outputs/report.html`. GitHub Actions collects that report and the Parquet exports.
 
 ## Databricks citation lab
 
 The [Databricks notebook](examples/databricks/Databricks_Citation_Analytics.ipynb) is a standalone exercise using embedded synthetic events. Import it into a Databricks workspace, select Serverless compute and run all cells in a sandbox schema where you can create tables.
 
-The notebook uses PySpark and Spark SQL to validate source events, keep the latest valid record per publication and calculate citation KPIs by journal and publication year. It saves and verifies a managed Delta table. The expected fixture contains 11 publications, 8 known citation counts, 6 cited publications and 32 citations across 7 journal-year groups.
+I ran the notebook in Databricks Free Edition. It uses PySpark and Spark SQL to keep the latest valid record for each publication, calculate citation metrics by journal and year, and verify the managed Delta table. The checks expect 11 publications, 8 known citation counts, 6 cited publications and 32 citations across 7 journal-year groups.
 
-## Boundaries
+## Where it runs
 
-This is a local synthetic demonstration. Cloud deployment is a documented design, not a live deployment. The report is HTML, not Power BI. No production data or proprietary code is included.
+The main pipeline runs locally or in GitHub Actions and produces an HTML report. The Databricks lab runs separately. The architecture notes describe how the pipeline could run on AWS. All examples use synthetic data.
