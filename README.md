@@ -28,8 +28,6 @@ The [Databricks notebook](examples/databricks/Databricks_Citation_Analytics.ipyn
 
 The notebook uses PySpark and Spark SQL to validate source events, keep the latest valid record per publication and calculate citation KPIs by journal and publication year. It saves and verifies a managed Delta table. The expected fixture contains 11 publications, 8 known citation counts, 6 cited publications and 32 citations across 7 journal-year groups.
 
-The fixture SQL and notebook syntax were checked locally. The project owner also ran the notebook successfully in Databricks Free Edition, including its data checks and Delta table verification. The repo includes the corrected Delta write mode (`error`), which fails rather than overwriting if the target table is created after the existence check.
-
 ## Boundaries
 
 This is a local synthetic demonstration. Cloud deployment is a documented design, not a live deployment. The report is HTML, not Power BI. No production data or proprietary code is included.
