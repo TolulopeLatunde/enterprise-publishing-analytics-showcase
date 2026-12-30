@@ -2,3 +2,6 @@ __pycache__/
 .pytest_cache/
 .venv/
 outputs/
+target/
+logs/
+.user.yml
