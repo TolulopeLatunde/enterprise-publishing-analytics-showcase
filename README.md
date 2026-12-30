@@ -22,6 +22,14 @@ Outputs: journal dimension, publication fact and journal-year mart. Tests check 
 
 See [architecture](docs/architecture.md) and [data contract](docs/data-contract.md). dbt builds staging, dimensions, facts and journal-year marts with uniqueness, relationship and reconciliation tests. The standalone HTML report is generated at outputs/report.html and included with CI Parquet artifacts.
 
+## Databricks citation lab
+
+The [Databricks notebook](examples/databricks/Databricks_Citation_Analytics.ipynb) is a standalone exercise using embedded synthetic events. Import it into a Databricks workspace, select Serverless compute and run all cells in a sandbox schema where you can create tables.
+
+The notebook uses PySpark and Spark SQL to validate source events, keep the latest valid record per publication and calculate citation KPIs by journal and publication year. It saves and verifies a managed Delta table. The expected fixture contains 11 publications, 8 known citation counts, 6 cited publications and 32 citations across 7 journal-year groups.
+
+The fixture SQL and notebook syntax were checked locally. Databricks runtime execution is pending.
+
 ## Boundaries
 
 This is a local synthetic demonstration. Cloud deployment is a documented design, not a live deployment. The report is HTML, not Power BI. No production data or proprietary code is included.
