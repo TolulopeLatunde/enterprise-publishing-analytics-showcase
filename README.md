@@ -1,6 +1,6 @@
 # Enterprise Publishing Analytics Showcase
 
-I built this showcase to explain how I handle revisions in publishing data. It uses synthetic journal records to demonstrate the workflow from ingestion to reporting.
+This showcase uses synthetic journal records to demonstrate how publication and citation revisions move through the pipeline, from ingestion to reporting.
 
 ## Foundation
 
@@ -26,7 +26,7 @@ See [architecture](docs/architecture.md) and [data contract](docs/data-contract.
 
 The [Databricks notebook](examples/databricks/Databricks_Citation_Analytics.ipynb) is a standalone exercise using embedded synthetic events. Import it into a Databricks workspace, select Serverless compute and run all cells in a sandbox schema where you can create tables.
 
-I ran the notebook in Databricks Free Edition. It uses PySpark and Spark SQL to keep the latest valid record for each publication, calculate citation metrics by journal and year, and verify the managed Delta table. The checks expect 11 publications, 8 known citation counts, 6 cited publications and 32 citations across 7 journal-year groups.
+The notebook ran successfully in Databricks. It uses PySpark and Spark SQL to keep the latest valid record for each publication, calculate citation metrics by journal and year, and verify the managed Delta table. The checks expect 11 publications, 8 known citation counts, 6 cited publications and 32 citations across 7 journal-year groups.
 
 ## Where it runs
 
